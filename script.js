@@ -1,6 +1,6 @@
-// ==============================
-// 1. AMBIL ELEMEN HTML
-// ==============================
+/* ==============================
+   1. AMBIL ELEMEN HTML
+============================== */
 const pages = document.querySelectorAll(".page");
 const mapStops = document.querySelectorAll(".map-stop");
 const stories = document.querySelectorAll(".story");
@@ -24,9 +24,9 @@ const flowerLayer = document.getElementById("flowerLayer");
 let currentIndex = -1;
 const visited = new Set();
 
-// ==============================
-// 2. GANTI HALAMAN
-// ==============================
+/* ==============================
+   2. GANTI HALAMAN
+============================== */
 function showPage(pageId) {
     pages.forEach(page => page.classList.remove("active"));
 
@@ -57,12 +57,11 @@ returnHomeButton.addEventListener("click", () => {
     showPage("welcomePage");
 });
 
-// ==============================
-// 3. ACCORDION PENDIDIKAN
-//    DAN PRESTASI
-// ==============================
+/* ==============================
+   3. ACCORDION PENDIDIKAN
+      DAN PRESTASI
+============================== */
 function createAccordion() {
-    // Accordion dibuat dari cerita yang sedang tampil
     const items = storyContent.querySelectorAll(
         "#education .education-item, #achievement .education-item"
     );
@@ -71,8 +70,6 @@ function createAccordion() {
         const heading = item.querySelector("h3");
 
         if (!heading) return;
-
-        // Hindari membuat accordion dua kali
         if (item.querySelector(".accordion-button")) return;
 
         const button = document.createElement("button");
@@ -84,7 +81,6 @@ function createAccordion() {
         const content = document.createElement("div");
         content.className = "accordion-content";
 
-        // Pindahkan isi lama ke panel accordion
         [...item.children].forEach(child => {
             if (child !== heading) {
                 content.appendChild(child);
@@ -97,7 +93,6 @@ function createAccordion() {
         button.addEventListener("click", () => {
             const isOpen = content.classList.contains("open");
 
-            // Tutup accordion lain pada cerita yang sama
             items.forEach(otherItem => {
                 const otherContent =
                     otherItem.querySelector(".accordion-content");
@@ -111,7 +106,6 @@ function createAccordion() {
                 }
             });
 
-            // Buka accordion yang diklik
             if (!isOpen) {
                 content.classList.add("open");
                 button.setAttribute("aria-expanded", "true");
@@ -120,36 +114,39 @@ function createAccordion() {
     });
 }
 
-// ==============================
-// 4. BUKA CERITA DI PETA
-// ==============================
+/* ==============================
+   4. BUKA CERITA DI PETA
+============================== */
 function openStory(index) {
     if (index < 0 || index >= stories.length) return;
 
     currentIndex = index;
 
     const story = stories[index];
+    const stop = mapStops[index];
 
     storyTitle.textContent = story.dataset.title;
 
-    // Kloning cerita dari HTML biodata
+    // Tampilkan cerita yang dipilih
     storyContent.replaceChildren(story.cloneNode(true));
 
-    // Buat accordion setelah cerita dikloning
+    // Buat accordion pada cerita yang tampil
     createAccordion();
 
     // Tandai tempat yang sudah dikunjungi
     visited.add(story.id);
-    mapStops[index].classList.add("visited");
+    stop.classList.add("visited");
 
     updateVisited();
 
-    // Pindahkan peri ke tempat yang dipilih
+    // Pindahkan peri ke posisi tombol taman
+    const stopStyle = getComputedStyle(stop);
+
     fairyGuide.style.left =
-        mapStops[index].style.getPropertyValue("--x");
+        stopStyle.getPropertyValue("--x").trim();
 
     fairyGuide.style.top =
-        mapStops[index].style.getPropertyValue("--y");
+        stopStyle.getPropertyValue("--y").trim();
 
     fairyMessage.textContent =
         `Kamu sedang mengunjungi ${story.dataset.title}.`;
@@ -174,9 +171,9 @@ nextButton.addEventListener("click", () => {
 
 backToMapButton.addEventListener("click", resetStory);
 
-// ==============================
-// 5. KEMBALI KE PETA
-// ==============================
+/* ==============================
+   5. KEMBALI KE PETA
+============================== */
 function resetStory() {
     currentIndex = -1;
 
@@ -194,9 +191,9 @@ function resetStory() {
         "Hai! Klik salah satu tempat untuk memulai.";
 }
 
-// ==============================
-// 6. HITUNG KUNJUNGAN
-// ==============================
+/* ==============================
+   6. HITUNG KUNJUNGAN
+============================== */
 function updateVisited() {
     visitedCount.textContent = visited.size;
 
@@ -211,9 +208,9 @@ finishButton.addEventListener("click", () => {
     }
 });
 
-// ==============================
-// 7. HITUNG UMUR
-// ==============================
+/* ==============================
+   7. HITUNG UMUR
+============================== */
 const birthDate = new Date(2007, 7, 14);
 const today = new Date();
 
@@ -231,9 +228,9 @@ if (
 
 document.getElementById("age").textContent = `${age} tahun`;
 
-// ==============================
-// 8. JAM DIGITAL
-// ==============================
+/* ==============================
+   8. JAM DIGITAL
+============================== */
 function updateClock() {
     const now = new Date();
 
@@ -248,9 +245,9 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-// ==============================
-// 9. GANTI TEMA
-// ==============================
+/* ==============================
+   9. GANTI TEMA
+============================== */
 const themeButton = document.getElementById("themeButton");
 
 themeButton.addEventListener("click", () => {
@@ -262,13 +259,12 @@ themeButton.addEventListener("click", () => {
         isDark ? "☀️ Tema Terang" : "🌙 Ganti Tema";
 });
 
-// ==============================
-// 10. BUNGA BERHAMBURAN
-// ==============================
+/* ==============================
+   10. BUNGA BERHAMBURAN
+============================== */
 document.addEventListener("click", event => {
     const flowers = ["🌸", "🌷", "✨", "🌼", "🦋"];
 
-    // Buat beberapa bunga pada posisi klik
     for (let i = 0; i < 8; i++) {
         const flower = document.createElement("span");
 
@@ -279,7 +275,6 @@ document.addEventListener("click", event => {
         flower.style.left = `${event.clientX}px`;
         flower.style.top = `${event.clientY}px`;
 
-        // Arah bunga dibuat berbeda-beda
         const moveX = (Math.random() - 0.5) * 180;
         const moveY = (Math.random() - 0.5) * 180;
 
@@ -294,9 +289,9 @@ document.addEventListener("click", event => {
     }
 });
 
-// ==============================
-// 11. BUNGA HALAMAN TERIMA KASIH
-// ==============================
+/* ==============================
+   11. BUNGA HALAMAN TERIMA KASIH
+============================== */
 function createFlowers() {
     for (let i = 0; i < 12; i++) {
         const flower = document.createElement("span");
@@ -325,9 +320,9 @@ function createFlowers() {
     }
 }
 
-// ==============================
-// 12. FORM PESAN
-// ==============================
+/* ==============================
+   12. FORM PESAN
+============================== */
 const messageForm = document.getElementById("messageForm");
 const visitorName = document.getElementById("visitorName");
 const visitorEmail = document.getElementById("visitorEmail");
@@ -365,29 +360,23 @@ messageForm.addEventListener("submit", event => {
     const email = visitorEmail.value.trim();
     const message = visitorMessage.value.trim();
 
-    // Periksa kolom kosong
     if (!name || !email || !message) {
         formFeedback.textContent =
             "Nama, email, dan pesan wajib diisi.";
-
         return;
     }
 
-    // Periksa panjang nama dan pesan
     if (name.length < 2 || message.length < 3) {
         formFeedback.textContent =
             "Nama minimal 2 karakter dan pesan minimal 3 karakter.";
-
         return;
     }
 
-    // Periksa format email
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(email)) {
         formFeedback.textContent =
             "Format email belum benar. Contoh: nama@email.com";
-
         return;
     }
 
