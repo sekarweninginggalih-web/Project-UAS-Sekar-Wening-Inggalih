@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sekar's Fairytale Garden</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HALAMAN PEMBUKA -->
+    <main id="welcomePage" class="page active">
+        <section class="welcome-card">
+            <div class="castle">🏰</div>
+            <p class="eyebrow">A Little Story About Me</p>
+            <h1>Welcome to<br><span>Sekar's Fairytale Garden</span></h1>
+            <p>Sebuah taman kecil yang menyimpan cerita, perjalanan, dan impian.</p>
+            <button id="startButton" class="primary-button">
+                Mulai Perjalanan ✨
+            </button>
+            <div class="flowers">🌷 ✨ 🌸</div>
+        </section>
+    </main>
+
+    <!-- HALAMAN PETA -->
+    <main id="gardenPage" class="page">
+        <header class="garden-header">
+            <p class="eyebrow">Welcome to My Little Kingdom</p>
+            <h1>Taman Cerita Sekar</h1>
+            <p>Pilih tempat yang ingin kamu kunjungi. Peri kecil akan menemanimu!</p>
+            <p class="clock" id="digitalClock">00:00:00</p>
+            <button id="themeButton" class="secondary-button">🌙 Ganti Tema</button>
+        </header>
+
+        <section class="garden-layout">
+
+            <!-- PETA TAMAN -->
+            <section class="map-card">
+                <div class="map-heading">
+                    <span>🌳 Taman Biodata</span>
+                    <span><b id="visitedCount">0</b> / 9 dikunjungi</span>
+                </div>
+
+                <div id="gardenMap" class="garden-map">
+                    <div class="garden-path"></div>
+                    <div class="map-decoration decoration-one">🌼</div>
+                    <div class="map-decoration decoration-two">🦋</div>
+                    <div class="map-decoration decoration-three">🌷</div>
+
+                    <button class="map-stop" data-target="personal" style="--x:15%;--y:15%">
+                        <span>🌸</span><b>Data Diri</b><i>✦</i>
+                    </button>
+
+                    <button class="map-stop" data-target="contact" style="--x:70%;--y:12%">
+                        <span>🏡</span><b>Alamat & Kontak</b><i>✦</i>
+                    </button>
+
+                    <button class="map-stop" data-target="family" style="--x:38%;--y:30%">
+                        <span>💗</span><b>Keluarga</b><i>✦</i>
+                    </button>
+
+                    <button class="map-stop" data-target="education" style="--x:80%;--y:38%">
+                        <span>📚</span><b>Pendidikan</b><i>✦</i>
+                    </button>
+
+                    <button class="map-stop" data-target="organization" style="--x:15%;--y:48%">
+                        <span>🎀</span><b>Organisasi</b><i>✦</i>
+                    </button>
+
+                    <button class="map-stop" data-target="achievement" style="--x:50%;--y:57%">
+                        <span>🏆</span><b>Prestasi</b><i>✦</i>
+                    </button>
+
+                    <button class="map-stop" data-target="skills" style="--x:82%;--y:67%">
+                        <span>🪄</span><b>Keahlian</b><i>✦</i>
+                    </button>
+
+                    <button class="map-stop" data-target="experience" style="--x:28%;--y:78%">
+                        <span>🧳</span><b>Pengalaman</b><i>✦</i>
+                    </button>
+
+                    <button class="map-stop" data-target="profile" style="--x:68%;--y:88%">
+                        <span>💌</span><b>Profil & Impian</b><i>✦</i>
+                    </button>
+
+                    <div id="fairyGuide" class="fairy-guide">🧚🏻‍♀️</div>
+                </div>
+
+                <div class="map-footer">
+                    <p id="fairyMessage">Hai! Klik salah satu tempat untuk memulai.</p>
+                    <button id="finishButton" class="secondary-button" disabled>
+                        Ke Halaman Terima Kasih ✨
+                    </button>
+                    <button id="backWelcomeButton" class="text-button">
+                        ← Kembali ke Halaman Awal
+                    </button>
+                </div>
+            </section>
+
+            <!-- PANEL CERITA -->
+            <aside class="story-panel">
+                <div class="panel-heading">
+                    <span class="panel-icon">🌷</span>
+                    <div>
+                        <p class="eyebrow">Your Chosen Story</p>
+                        <h2 id="storyTitle">Pilih tempat di peta</h2>
+                    </div>
+                </div>
+
+                <div id="storyContent" class="story-content">
+                    <p>Setiap tempat menyimpan bagian dari perjalanan hidupku.</p>
+                    <p>Klik ikon di peta untuk membuka ceritanya.</p>
+                </div>
+
+                <nav class="panel-navigation" aria-label="Navigasi cerita">
+                    <button id="backToMapButton" class="secondary-button">← Peta</button>
+                    <button id="previousButton" class="secondary-button" disabled>Sebelumnya</button>
+                    <button id="nextButton" class="primary-button" disabled>Berikutnya →</button>
+                </nav>
+            </aside>
+        </section>
+
+        <!-- DATA BIODATA -->
+        <section id="biodataSource" aria-hidden="true">
+
+            <article class="story" id="personal" data-title="Data Pribadi">
+                <table>
+                    <tr><th>Data</th><th>Keterangan</th></tr>
+                    <tr><td>Nama lengkap</td><td>Sekar Wening Inggalih</td></tr>
+                    <tr><td>Nama panggilan</td><td>Sekar</td></tr>
+                    <tr><td>Tempat lahir</td><td>Banyuwangi, Jawa Timur</td></tr>
+                    <tr><td>Tanggal lahir</td><td>14 Agustus 2007</td></tr>
+                    <tr><td>Jenis kelamin</td><td>Perempuan</td></tr>
+                    <tr><td>Agama</td><td>Islam</td></tr>
+                    <tr><td>Kewarganegaraan</td><td>Indonesia</td></tr>
+                    <tr><td>Suku</td><td>Jawa</td></tr>
+                    <tr><td>Golongan darah</td><td>AB</td></tr>
+                    <tr><td>Tinggi badan</td><td>162 cm</td></tr>
+                    <tr><td>Berat badan</td><td>50 kg</td></tr>
+                    <tr><td>Status</td><td>Mahasiswa</td></tr>
+                    <tr><td>Umur</td><td><span id="age">—</span></td></tr>
+                </table>
+                <img class="story-image" src="images/foto ijazah.jpeg" alt="Foto kelulusan Sekar">
+            </article>
+
+            <article class="story" id="contact" data-title="Alamat & Kontak">
+                <table>
+                    <tr><th>Data</th><th>Keterangan</th></tr>
+                    <tr><td>Alamat asal</td><td>Gumuk Jati RT 01/RW 09, Sumberayu, Sumberberas, Muncar, Banyuwangi, Jawa Timur</td></tr>
+                    <tr><td>Alamat sekarang</td><td>Jl. Poros Mapurujaya, Mware, RT 005/RW 000, Muare, Mimika Timur, Papua Tengah</td></tr>
+                    <tr><td>Nomor telepon</td><td>08135401****</td></tr>
+                    <tr><td>Email kampus</td><td>pat.ac.id</td></tr>
+                    <tr><td>Email pribadi</td><td>sekarweningingga***@gmail.com</td></tr>
+                    <tr><td>Media sosial</td><td>@swening****_.</td></tr>
+                </table>
+                <p class="privacy-note">Beberapa informasi kontak sengaja disamarkan untuk menjaga privasi.</p>
+            </article>
+
+            <article class="story" id="family" data-title="Data Keluarga">
+                <table>
+                    <tr><th>Data</th><th>Keterangan</th></tr>
+                    <tr><td>Nama ayah</td><td>Sutrisno</td></tr>
+                    <tr><td>Pekerjaan ayah</td><td>Mencari rumput untuk ternak kambing</td></tr>
+                    <tr><td>Nama ibu</td><td>Puji Erwanti</td></tr>
+                    <tr><td>Pekerjaan ibu</td><td>Berjualan es dan jus</td></tr>
+                    <tr><td>Urutan anak</td><td>Anak kedua dari dua bersaudara</td></tr>
+                    <tr><td>Wali</td><td>Puji Erwanti</td></tr>
+                    <tr><td>Kontak wali</td><td>0813535****</td></tr>
+                    <tr><td>Alamat orang tua</td><td>Muare, Mimika Timur, Papua Tengah</td></tr>
+                </table>
+            </article>
+
+            <article class="story" id="education" data-title="Riwayat Pendidikan">
+                <p>Setiap jenjang pendidikan adalah satu langkah dalam perjalanan belajarku.</p>
+
+                <section class="education-item">
+                    <h3>TK Aisyah Bustanul Athfal</h3>
+                    <p>2012–2014 · Banyuwangi, Jawa Timur</p>
+                    <img class="story-image" src="images/foto kenangan tk.jpeg" alt="Foto kenangan TK">
+                </section>
+
+                <section class="education-item">
+                    <h3>SD Negeri 4 Sumberberas</h3>
+                    <table>
+                        <tr><td>Tahun</td><td>2014–2019</td></tr>
+                        <tr><td>Alamat</td><td>Jl. Raya Sumberayu, Sumberberas, Muncar, Banyuwangi</td></tr>
+                        <tr><td>Wali kelas</td><td>Pak Bani</td></tr>
+                        <tr><td>Nilai rata-rata</td><td>Sekitar 86</td></tr>
+                    </table>
+                    <p class="photo-placeholder">Saat ini tidak memiliki file foto.</p>
+                </section>
+
+                <section class="education-item">
+                    <h3>MTs Darul Ulum</h3>
+                    <table>
+                        <tr><td>Tahun</td><td>2019–2022</td></tr>
+                        <tr><td>Alamat</td><td>Wringin Putih, Muncar, Banyuwangi</td></tr>
+                        <tr><td>Pelajaran favorit</td><td>Sejarah Kebudayaan Islam dan Seni Budaya</td></tr>
+                        <tr><td>Ekstrakurikuler</td><td>Pramuka</td></tr>
+                    </table>
+                    <p class="photo-placeholder">Saat ini tidak memiliki file foto.</p>
+                </section>
+
+                <section class="education-item">
+                    <h3>SMP Negeri 1 Mimika</h3>
+                    <table>
+                        <tr><td>Tahun</td><td>2022–2023</td></tr>
+                        <tr><td>Alamat</td><td>Jl. Poros Mapurujaya, Mimika Timur, Papua Tengah</td></tr>
+                        <tr><td>Ekstrakurikuler</td><td>Tidak mengikuti</td></tr>
+                    </table>
+                    <img class="story-image" src="images/foto kenangan smp.jpeg" alt="Foto kenangan SMP">
+                </section>
+
+                <section class="education-item">
+                    <h3>SMK Amamapare Energi dan Pertambangan Mimika</h3>
+                    <table>
+                        <tr><td>Tahun</td><td>2023–2026</td></tr>
+                        <tr><td>Jurusan</td><td>Teknik Komputer dan Jaringan (TKJ)</td></tr>
+                        <tr><td>Jabatan</td><td>Bendahara kelas</td></tr>
+                        <tr><td>Pelajaran favorit</td><td>Cisco</td></tr>
+                        <tr><td>Tempat PKL</td><td>Telkomsel Grapari</td></tr>
+                    </table>
+                    <img class="story-image" src="images/foto kenangan smk.jpeg" alt="Foto kenangan SMK">
+                </section>
+
+                <section class="education-item">
+                    <h3>Politeknik Amamapare</h3>
+                    <table>
+                        <tr><td>Program studi</td><td>Teknologi Rekayasa Internet</td></tr>
+                        <tr><td>Jenjang</td><td>D4</td></tr>
+                        <tr><td>NIM</td><td>26593034****</td></tr>
+                        <tr><td>Semester</td><td>1</td></tr>
+                        <tr><td>Status</td><td>Mahasiswa aktif</td></tr>
+                        <tr><td>Dosen pembimbing</td><td>Belum ditentukan</td></tr>
+                        <tr><td>IPK</td><td>Belum tersedia</td></tr>
+                        <tr><td>Target lulus</td><td>2029</td></tr>
+                    </table>
+                    <img class="story-image" src="images/foto kenangan pkkmb.jpeg" alt="Foto kegiatan PPKMB">
+                </section>
+            </article>
+
+            <article class="story" id="organization" data-title="Organisasi & Kepanitiaan">
+                <table>
+                    <tr><th>Data</th><th>Keterangan</th></tr>
+                    <tr><td>Organisasi</td><td>PSHT</td></tr>
+                    <tr><td>Status</td><td>Anggota</td></tr>
+                    <tr><td>Organisasi kampus</td><td>HIMA Prodi TRI</td></tr>
+                    <tr><td>Status</td><td>Anggota</td></tr>
+                    <tr><td>Periode</td><td>Belum ditentukan</td></tr>
+                </table>
+            </article>
+
+            <article class="story" id="achievement" data-title="Prestasi & Sertifikat">
+                <section class="education-item">
+                    <h3>Piagam Finalis Lomba (Mewakili TK)</h3>
+                    <p>Menjadi salah satu finalis perlombaan dan mendapat kesempatan mewakili TK.</p>
+                    <img class="story-image" src="images/piagam mewarnai tk.jpeg" alt="Piagam lomba mewarnai TK">
+                </section>
+                <section class="education-item">
+                    <h3>Perlombaan Masa TK</h3>
+                    <p>Mengikuti lomba mewarnai, fashion show, dan finger painting.</p>
+                    <img class="story-image" src="images/piagam mffp tk.jpeg" alt="Piagam perlombaan TK">
+                </section>
+                <section class="education-item">
+                    <h3>Piagam Gerak Jalan SD</h3>
+                    <p>Berpartisipasi dalam kegiatan gerak jalan saat sekolah dasar.</p>
+                    <img class="story-image" src="images/foto piagam gerak jalan sd.jpeg" alt="Piagam gerak jalan SD">
+                </section>
+                <section class="education-item">
+                    <h3>Piagam Kegiatan MTs</h3>
+                    <p>Berpartisipasi dalam kegiatan di lingkungan pendidikan MTs.</p>
+                    <img class="story-image" src="images/foto piagam mts.jpeg" alt="Piagam kegiatan MTs">
+                </section>
+                <section class="education-item">
+                    <h3>Piagam Penghargaan Peringkat</h3>
+                    <p>Mendapat penghargaan atas pencapaian peringkat selama SMP.</p>
+                    <img class="story-image" src="images/piagam ranking smp.jpeg" alt="Piagam peringkat SMP">
+                </section>
+                <section class="education-item">
+                    <h3>Lomba Cerdas Cermat Sadar Hukum 2024</h3>
+                    <p>Pengalaman mengikuti lomba cerdas cermat bertema kesadaran hukum.</p>
+                    <img class="story-image" src="images/foto piagam lcc 2024.jpeg" alt="Piagam lomba cerdas cermat 2024">
+                </section>
+                <section class="education-item">
+                    <h3>Lomba Cerdas Cermat Sadar Hukum 2025</h3>
+                    <p>Melanjutkan pengalaman dan pengetahuan dalam bidang kesadaran hukum.</p>
+                    <img class="story-image" src="images/foto piagam lcc 2025.jpeg" alt="Piagam lomba cerdas cermat 2025">
+                </section>
+                <section class="education-item">
+                    <h3>International Seminar Certificate</h3>
+                    <p>Mengikuti seminar internasional dan memperoleh sertifikat keikutsertaan.</p>
+                    <img class="story-image" src="images/internasional sertifikat smk.jpeg" alt="Sertifikat seminar internasional">
+                </section>
+                <section class="education-item">
+                    <h3>Sertifikat Praktik Kerja Lapangan</h3>
+                    <p>Melaksanakan PKL di Telkomsel Grapari.</p>
+                    <img class="story-image" src="images/foto piagam pkl.jpeg" alt="Sertifikat PKL">
+                </section>
+            </article>
+
+            <article class="story" id="skills" data-title="Keahlian & Bahasa">
+                <table>
+                    <tr><th>Keahlian</th><th>Keterangan</th></tr>
+                    <tr><td>Hard skill</td><td>Crimping kabel jaringan, MikroTik</td></tr>
+                    <tr><td>Praktik</td><td>Simulasi Cisco</td></tr>
+                    <tr><td>Bahasa</td><td>Bahasa Indonesia, Bahasa Jawa</td></tr>
+                    <tr><td>Software</td><td>Microsoft Word dan Canva</td></tr>
+                </table>
+                <h3>Keahlian yang ingin dikembangkan</h3>
+                <ul>
+                    <li>Pengembangan web</li>
+                    <li>Jaringan komputer</li>
+                    <li>Kreativitas digital</li>
+                </ul>
+            </article>
+
+            <article class="story" id="experience" data-title="Pengalaman & Proyek">
+                <section class="education-item">
+                    <h3>Praktik Kerja Lapangan</h3>
+                    <table>
+                        <tr><td>Tempat</td><td>Telkomsel Grapari</td></tr>
+                        <tr><td>Bagian</td><td>Household / billing</td></tr>
+                        <tr><td>Pengalaman</td><td>Mengenal lingkungan kerja layanan telekomunikasi.</td></tr>
+                    </table>
+                </section>
+                <section class="education-item">
+                    <h3>Proyek</h3>
+                    <p>Belum ada proyek yang dicantumkan.</p>
+                </section>
+                <section class="education-item">
+                    <h3>Kegiatan sosial</h3>
+                    <p>Membersihkan sampah bersama teman-teman sekolah di kawasan kampung dekat sekolah.</p>
+                </section>
+            </article>
+
+            <article class="story" id="profile" data-title="Profil & Impian">
+                <table>
+                    <tr><th>Data</th><th>Keterangan</th></tr>
+                    <tr><td>Hobi</td><td>Membaca novel, menulis, menggambar, dan melukis</td></tr>
+                    <tr><td>Minat</td><td>Teknologi jaringan dan kreativitas digital</td></tr>
+                    <tr><td>Rencana inovasi</td><td>Kemampuan editing dan kreativitas digital</td></tr>
+                    <tr><td>Cita-cita</td><td>Memiliki karier di bidang teknologi, mandiri, dan membanggakan orang tua</td></tr>
+                    <tr><td>Motto</td><td>Terus melangkah dengan tekun dan rendah hati. Jadikan keberhasilan sebagai hadiah untuk orang tua.</td></tr>
+                </table>
+                <div class="profile-note">
+                    Aku senang membaca, menulis, dan berkarya. Aku ingin terus belajar,
+                    mengembangkan kemampuan, serta membangun masa depan yang baik
+                    melalui teknologi dan kreativitas.
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- HALAMAN TERIMA KASIH DAN FORM -->
+    <main id="thankPage" class="page">
+        <section class="thank-card">
+            <div class="castle">🏰</div>
+            <p class="eyebrow">The End of Our Little Journey</p>
+            <h1>Thank You!</h1>
+            <p>Terima kasih sudah mengunjungi taman cerita dan mengenal perjalanan hidupku.</p>
+            <p class="thank-quote">“Setiap langkah kecil adalah bagian dari kisah besar yang sedang kutulis.”</p>
+
+            <div class="flowers">🌸 🌷 ✨ 🦋 🌼</div>
+
+            <section class="message-section">
+                <h2>Kirim Pesan 💌</h2>
+                <p>Isi semua bagian untuk meninggalkan pesan.</p>
+
+                <form id="messageForm">
+                    <label for="visitorName">Nama</label>
+                    <input id="visitorName" name="visitorName" type="text"
+                           placeholder="Masukkan nama" required minlength="2">
+
+                    <label for="visitorEmail">Email</label>
+                    <input id="visitorEmail" name="visitorEmail" type="email"
+                           placeholder="nama@email.com" required>
+
+                    <label for="visitorMessage">Pesan</label>
+                    <textarea id="visitorMessage" name="visitorMessage"
+                              placeholder="Tulis pesanmu..." required minlength="3"></textarea>
+
+                    <button class="primary-button" type="submit">Kirim Pesan ✨</button>
+                    <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+                </form>
+
+                <h3>Pesan Pengunjung</h3>
+                <ul id="messageList" class="message-list"></ul>
+            </section>
+
+            <button id="returnMapButton" class="secondary-button">Kembali ke Peta</button>
+            <button id="returnHomeButton" class="primary-button">Kembali ke Halaman Awal</button>
+        </section>
+    </main>
+
+    <div id="flowerLayer" aria-hidden="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>

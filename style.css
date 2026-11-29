@@ -1,0 +1,681 @@
+/* ==============================
+   1. VARIABEL TEMA
+============================== */
+:root {
+    --pink: #d98bb4;
+    --rose: #a94f7c;
+    --deep-rose: #7d365c;
+    --white: #fffdfb;
+    --text: #563c4b;
+    --border: #efd9e5;
+    --shadow: 0 12px 35px #8b54701c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #fff5f8, #f8edff, #fffaf0);
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+/* ==============================
+   2. HALAMAN
+============================== */
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 16px;
+}
+
+.page.active {
+    display: block;
+    animation: appear .4s ease;
+}
+
+/* ==============================
+   3. PEMBUKA DAN PENUTUP
+============================== */
+.welcome-card,
+.thank-card {
+    width: min(100%, 650px);
+    margin: 5vh auto;
+    padding: 40px 25px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.castle {
+    font-size: 4rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    color: var(--deep-rose);
+    line-height: 1.3;
+}
+
+h1 span {
+    color: var(--rose);
+}
+
+.eyebrow {
+    color: var(--rose);
+    font-size: .8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.welcome-card p,
+.thank-card > p {
+    line-height: 1.7;
+}
+
+.flowers {
+    margin: 20px;
+    font-size: 1.6rem;
+}
+
+/* ==============================
+   4. TOMBOL
+============================== */
+.primary-button,
+.secondary-button {
+    margin: 5px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 25px;
+    transition: .2s;
+}
+
+.primary-button {
+    color: white;
+    background: var(--rose);
+}
+
+.secondary-button {
+    color: var(--deep-rose);
+    background: #f6e3ee;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(.97);
+}
+
+.text-button {
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--rose);
+}
+
+/* ==============================
+   5. HEADER DAN JAM
+============================== */
+.garden-header {
+    margin: 0 auto 25px;
+    text-align: center;
+}
+
+.garden-header h1 {
+    margin: 8px;
+}
+
+.clock {
+    color: var(--rose);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* ==============================
+   6. LAYOUT GRID
+============================== */
+.garden-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: 20px;
+    max-width: 1250px;
+    margin: auto;
+    align-items: start;
+}
+
+.map-card,
+.story-panel {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.map-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px;
+    background: #fff1f7;
+    font-weight: bold;
+}
+
+/* ==============================
+   7. PETA TAMAN
+============================== */
+.garden-map {
+    position: relative;
+    min-height: 580px;
+    margin: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #eaf6df, #f9f1d8);
+}
+
+.garden-path {
+    position: absolute;
+    inset: 10%;
+    border: 18px dashed #d9c6a3;
+    border-radius: 45%;
+    opacity: .55;
+}
+
+.map-decoration {
+    position: absolute;
+    font-size: 2rem;
+    pointer-events: none;
+}
+
+.decoration-one {
+    top: 4%;
+    left: 45%;
+}
+
+.decoration-two {
+    top: 45%;
+    right: 5%;
+}
+
+.decoration-three {
+    bottom: 3%;
+    left: 8%;
+}
+
+.map-stop {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    min-width: 90px;
+    max-width: 115px;
+    padding: 10px 7px;
+    transform: translate(-50%, -50%);
+    color: var(--deep-rose);
+    background: #fffdf8;
+    border: 2px solid #e9c6d8;
+    border-radius: 17px;
+    box-shadow: 0 5px 12px #76546b20;
+}
+
+.map-stop span {
+    font-size: 1.7rem;
+}
+
+.map-stop b {
+    font-size: .75rem;
+    text-align: center;
+}
+
+.map-stop i {
+    position: absolute;
+    top: -8px;
+    right: -5px;
+    display: none;
+    color: #bd8a35;
+    font-style: normal;
+}
+
+.map-stop.visited {
+    background: #f8e3ee;
+    border-color: var(--rose);
+}
+
+.map-stop.visited i {
+    display: block;
+}
+
+.map-stop:hover {
+    z-index: 5;
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.fairy-guide {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 3;
+    font-size: 2.2rem;
+    pointer-events: none;
+    transition: .5s;
+}
+
+.map-footer {
+    padding: 10px 18px 20px;
+    text-align: center;
+}
+
+/* ==============================
+   8. PANEL CERITA
+============================== */
+.story-panel {
+    position: sticky;
+    top: 15px;
+    padding: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-icon {
+    font-size: 2.2rem;
+}
+
+.panel-heading h2 {
+    margin: 4px 0;
+    color: var(--rose);
+}
+
+.story-content {
+    min-height: 220px;
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: 15px 2px;
+    line-height: 1.7;
+}
+
+.panel-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* ==============================
+   9. TABEL DAN GAMBAR
+============================== */
+#biodataSource {
+    display: none;
+}
+
+.story-content table {
+    width: 100%;
+    margin: 12px 0;
+    border-collapse: collapse;
+    font-size: .92rem;
+}
+
+.story-content th {
+    color: var(--deep-rose);
+    background: #fbeaf2;
+    text-align: left;
+}
+
+.story-content td,
+.story-content th {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.story-content td:first-child {
+    width: 38%;
+    color: var(--deep-rose);
+    font-weight: 600;
+}
+
+.education-item {
+    margin: 14px 0;
+    padding: 15px;
+    background: #fff7f5;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.education-item h3 {
+    margin-top: 0;
+    color: var(--deep-rose);
+}
+
+.story-image {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 14px;
+}
+
+.photo-placeholder {
+    padding: 12px;
+    background: #fffdf8;
+    border: 1px dashed var(--pink);
+    border-radius: 12px;
+}
+
+.privacy-note {
+    font-size: .9rem;
+    font-style: italic;
+}
+
+.profile-note {
+    padding: 15px;
+    background: #f4eff9;
+    border-radius: 15px;
+    line-height: 1.8;
+}
+
+/* ==============================
+   10. ACCORDION
+============================== */
+#education .education-item,
+#achievement .education-item {
+    margin: 12px 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.accordion-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 0;
+    background: #fbeaf2;
+    color: var(--deep-rose);
+    font-weight: bold;
+    text-align: left;
+}
+
+.accordion-button::after {
+    content: "+";
+    font-size: 1.3rem;
+}
+
+.accordion-button[aria-expanded="true"]::after {
+    content: "−";
+}
+
+.accordion-content {
+    display: none;
+    padding: 15px;
+    background: var(--white);
+}
+
+.accordion-content.open {
+    display: block;
+    animation: appear .3s ease;
+}
+
+.accordion-content table {
+    margin-top: 0;
+}
+
+/* ==============================
+   11. FORM PESAN
+============================== */
+.message-section {
+    margin: 25px 0;
+    padding: 20px;
+    background: #fff7fb;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-align: left;
+}
+
+.message-section h2,
+.message-section h3 {
+    color: var(--deep-rose);
+    text-align: center;
+}
+
+.message-section label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: 600;
+}
+
+.message-section input,
+.message-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfbdd0;
+    border-radius: 10px;
+    background: white;
+    color: #563c4b;
+}
+
+.message-section textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.message-section input:focus,
+.message-section textarea:focus {
+    outline: 2px solid var(--pink);
+}
+
+.form-feedback {
+    text-align: center;
+    font-weight: bold;
+}
+
+.message-list {
+    padding-left: 20px;
+}
+
+.message-list li {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   12. BUNGA BERHAMBURAN
+============================== */
+#flowerLayer {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating-flower {
+    position: absolute;
+    font-size: 24px;
+    animation: flowerBurst 1.2s ease-out forwards;
+}
+
+@keyframes flowerBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(.5) rotate(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--move-x), var(--move-y))
+            scale(1.3)
+            rotate(180deg);
+    }
+}
+
+/* ==============================
+   13. MODE GELAP
+============================== */
+body.dark {
+    --white: #302438;
+    --text: #f8eaf2;
+    --border: #59415d;
+    --deep-rose: #f1b8d5;
+    --rose: #d98bb4;
+    background: #211927;
+}
+
+body.dark .map-heading,
+body.dark .education-item,
+body.dark .message-section,
+body.dark .profile-note {
+    background: #3a2b40;
+}
+
+body.dark .garden-map {
+    background: linear-gradient(145deg, #344331, #51452f);
+}
+
+body.dark .map-stop,
+body.dark .message-section input,
+body.dark .message-section textarea {
+    background: #3a2b40;
+    color: #f8eaf2;
+}
+
+body.dark .story-content th,
+body.dark .accordion-button {
+    background: #4a344b;
+    color: #f8eaf2;
+}
+
+/* ==============================
+   14. ANIMASI
+============================== */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ==============================
+   15. RESPONSIVE
+============================== */
+@media (max-width: 850px) {
+    .garden-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .story-panel {
+        position: static;
+    }
+
+    .garden-map {
+        min-height: 520px;
+    }
+}
+
+@media (max-width: 560px) {
+    .page {
+        padding: 15px 10px;
+    }
+
+    .welcome-card,
+    .thank-card {
+        padding: 28px 16px;
+    }
+
+    .garden-map {
+        min-height: 480px;
+        margin: 8px;
+    }
+
+    .map-stop {
+        min-width: 70px;
+        max-width: 92px;
+        padding: 7px 4px;
+    }
+
+    .map-stop span {
+        font-size: 1.4rem;
+    }
+
+    .map-stop b {
+        font-size: .65rem;
+    }
+
+    .map-heading {
+        padding: 13px;
+        font-size: .85rem;
+    }
+
+    .story-panel {
+        padding: 14px;
+    }
+
+    .story-content table {
+        font-size: .82rem;
+    }
+
+    .story-content td,
+    .story-content th {
+        padding: 8px 5px;
+    }
+
+    .panel-navigation {
+        flex-direction: column;
+    }
+
+    .panel-navigation button {
+        width: 100%;
+    }
+}
