@@ -130,6 +130,9 @@ function openStory(index) {
     // Tampilkan cerita yang dipilih
     storyContent.replaceChildren(story.cloneNode(true));
 
+    // Hitung umur otomatis setelah cerita ditampilkan
+    updateAge();
+
     // Buat accordion pada cerita yang tampil
     createAccordion();
 
@@ -209,24 +212,56 @@ finishButton.addEventListener("click", () => {
 });
 
 /* ==============================
-   7. HITUNG UMUR
+   7. HITUNG UMUR OTOMATIS
 ============================== */
-const birthDate = new Date(2007, 7, 14);
-const today = new Date();
+function updateAge() {
+    const birthDateInput = document.querySelector("#storyContent #birthDate");
+    const ageDisplay = document.querySelector("#storyContent #age");
+    const ageDetail = document.querySelector("#storyContent #ageDetail");
 
-let age = today.getFullYear() - birthDate.getFullYear();
+    if (!birthDateInput || !ageDisplay || !ageDetail) return;
 
-if (
-    today.getMonth() < birthDate.getMonth() ||
-    (
-        today.getMonth() === birthDate.getMonth() &&
-        today.getDate() < birthDate.getDate()
-    )
-) {
-    age--;
+    if (!birthDateInput.value) {
+        ageDisplay.textContent = "—";
+        ageDetail.textContent = "—";
+        return;
+    }
+
+    const [year, month, day] = birthDateInput.value
+        .split("-")
+        .map(Number);
+
+    const today = new Date();
+
+    let years = today.getFullYear() - year;
+    let months = today.getMonth() + 1 - month;
+    let days = today.getDate() - day;
+
+    if (days < 0) {
+        months--;
+        const previousMonth = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            0
+        );
+        days += previousMonth.getDate();
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    ageDisplay.textContent = `${years} tahun`;
+    ageDetail.textContent = `${months} bulan ${days} hari`;
 }
 
-document.getElementById("age").textContent = `${age} tahun`;
+// Mendeteksi perubahan kalender yang sedang ditampilkan
+document.addEventListener("change", function(event) {
+    if (event.target.matches("#storyContent #birthDate")) {
+        updateAge();
+    }
+});
 
 // ========================================
 // TANGGAL OTOMATIS

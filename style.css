@@ -286,7 +286,7 @@ h1 span {
     transform: translate(-50%, -50%) scale(1.08);
 }
 
-/* Peri berada di atas tombol taman */
+/* Peri berada di tombol taman */
 .fairy-guide {
     position: absolute;
     left: 50%;
@@ -695,4 +695,26 @@ body.dark .accordion-button {
     .panel-navigation button {
         width: 100%;
     }
+}
+
+
+/* ==============================
+   INPUT TANGGAL LAHIR DAN UMUR
+============================== */
+#birthDate {
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+    max-width: 100%;
+}
+
+#ageDetail {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--text);
+    opacity: 0.75;
+    font-size: 0.9em;
 }
