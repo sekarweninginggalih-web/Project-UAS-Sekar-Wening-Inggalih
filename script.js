@@ -228,6 +228,25 @@ if (
 
 document.getElementById("age").textContent = `${age} tahun`;
 
+// ========================================
+// TANGGAL OTOMATIS
+// ========================================
+function updateDate() {
+    const today = new Date();
+
+    const options = {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    };
+
+    document.getElementById("digitalDate").textContent =
+        "♡ " + today.toLocaleDateString("en-US", options) + " ♡";
+}
+
+updateDate();
+
 /* ==============================
    8. JAM DIGITAL
 ============================== */
